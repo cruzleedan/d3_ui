@@ -15,7 +15,7 @@ Read [DESIGN.md](DESIGN.md) for the visual system and token sources, and
 
 ## Showcase
 
-**Live: https://d3-ui.cruzleedan.work**. Every component with its variants and
+**Live: https://d3-ui.cruztek.com**. Every component with its variants and
 code, a brand picker (the default blue, a green, and a terracotta theme built from
 a design-token file with `D3ThemeSpec`), light and dark, and a small Places app
 that uses the parts together.
