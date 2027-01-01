@@ -134,6 +134,65 @@ void main() {
       }
     });
 
+    for (final (name, button, label) in [
+      ('text', D3Button(label: 'Save', onPressed: () {}), 'Save'),
+      (
+        'icons',
+        D3Button(
+          label: 'Save',
+          leadingIcon: Icons.save,
+          trailingIcon: Icons.arrow_forward,
+          onPressed: () {},
+        ),
+        'Save',
+      ),
+      (
+        'semanticsLabel',
+        D3Button(label: 'Save', semanticsLabel: 'Save draft', onPressed: () {}),
+        'Save draft',
+      ),
+      (
+        'icon-only',
+        D3Button.icon(icon: Icons.add, semanticsLabel: 'Add', onPressed: () {}),
+        'Add',
+      ),
+      ('disabled', const D3Button(label: 'Save'), 'Save'),
+    ]) {
+      testWidgets('is read once: $name', (tester) async {
+        await tester.pumpWidget(_wrap(button));
+        final enabled = button.onPressed != null;
+        expect(
+          tester.getSemantics(find.byType(D3Button)),
+          matchesSemantics(
+            label: label,
+            isButton: true,
+            hasEnabledState: true,
+            isEnabled: enabled,
+            isFocusable: enabled,
+            hasTapAction: enabled,
+            hasFocusAction: enabled,
+          ),
+        );
+      });
+    }
+
+    testWidgets('is read once while loading', (tester) async {
+      await tester.pumpWidget(
+        _wrap(
+          D3Button(
+            label: 'Save',
+            loadingLabel: 'Saving',
+            buttonState: D3ButtonState.loading,
+            onPressed: () {},
+          ),
+        ),
+      );
+      expect(
+        tester.getSemantics(find.byType(D3Button)).label,
+        'Saving, loading',
+      );
+    });
+
     testWidgets('semantics label is set', (tester) async {
       await tester.pumpWidget(
         _wrap(

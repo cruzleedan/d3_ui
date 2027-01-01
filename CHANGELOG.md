@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- **`D3Button` is read once by screen readers:** the visible label no longer adds
+  a second copy of the button's label ("Save, Save" before). Icon-only, loading
+  and `semanticsLabel` buttons are read as before, also once.
+- **`D3ListTile` is read once by screen readers:** the row no longer labels itself with its title on top of the visible title text, so TalkBack said every title twice ("Dark mode, Dark mode"). A `semanticsLabel` now replaces the visible title and subtitle instead of being read before them. `D3NavBar` items likewise read their label once ("Home, Home" before).
 - **Tonal `D3Card` text is readable:** the subtitle was drawn at 70% opacity,
   about 3.3:1 in light and 4.3:1 in dark with the default palette. The title and
   subtitle now share one colour that is at least 4.5:1 on the tonal fill, also
