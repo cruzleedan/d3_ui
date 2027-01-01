@@ -127,32 +127,34 @@ class _D3TimeFieldState extends State<D3TimeField> with D3FieldStylingMixin {
       children: [
         Padding(
           padding: EdgeInsets.symmetric(horizontal: tokens.paddingH),
-          child: Row(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Flexible(
-                child: Text(
-                  widget.label,
-                  style: TextStyle(
-                    fontSize: tokens.labelSize,
-                    fontWeight: FontWeight.w600,
-                    color: colors.onSurfaceVariant,
-                    letterSpacing: -0.1,
+          child: ExcludeSemantics(
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Flexible(
+                  child: Text(
+                    widget.label,
+                    style: TextStyle(
+                      fontSize: tokens.labelSize,
+                      fontWeight: FontWeight.w600,
+                      color: colors.onSurfaceVariant,
+                      letterSpacing: -0.1,
+                    ),
                   ),
                 ),
-              ),
-              if (widget.isRequired) ...[
-                const SizedBox(width: 2),
-                Text(
-                  '*',
-                  style: TextStyle(
-                    fontSize: tokens.labelSize,
-                    fontWeight: FontWeight.w700,
-                    color: colors.error,
+                if (widget.isRequired) ...[
+                  const SizedBox(width: 2),
+                  Text(
+                    '*',
+                    style: TextStyle(
+                      fontSize: tokens.labelSize,
+                      fontWeight: FontWeight.w700,
+                      color: colors.error,
+                    ),
                   ),
-                ),
+                ],
               ],
-            ],
+            ),
           ),
         ),
         SizedBox(height: isCompact ? D3Spacing.s2 : D3Spacing.s4),
@@ -194,14 +196,18 @@ class _D3TimeFieldState extends State<D3TimeField> with D3FieldStylingMixin {
                   child: Row(
                     children: [
                       Expanded(
-                        child: Text(
-                          displayText ?? (widget.hintText ?? ''),
-                          style: TextStyle(
-                            fontSize: tokens.textSize,
-                            color: displayText != null
-                                ? colors.onSurface
-                                : colors.onSurfaceVariant,
-                            height: 1.4,
+                        // The time is the field's `value` (below).
+                        child: ExcludeSemantics(
+                          excluding: displayText != null,
+                          child: Text(
+                            displayText ?? (widget.hintText ?? ''),
+                            style: TextStyle(
+                              fontSize: tokens.textSize,
+                              color: displayText != null
+                                  ? colors.onSurface
+                                  : colors.onSurfaceVariant,
+                              height: 1.4,
+                            ),
                           ),
                         ),
                       ),
@@ -240,7 +246,9 @@ class _D3TimeFieldState extends State<D3TimeField> with D3FieldStylingMixin {
     }
 
     return Semantics(
-      label: widget.semanticsLabel ?? widget.label,
+      label:
+          widget.semanticsLabel ??
+          (widget.isRequired ? '${widget.label}, required' : widget.label),
       value: displayText,
       button: true,
       enabled: widget.isEnabled,

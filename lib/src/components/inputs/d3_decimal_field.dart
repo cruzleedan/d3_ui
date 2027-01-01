@@ -240,32 +240,34 @@ class _D3DecimalFieldState extends State<D3DecimalField>
         // Label
         Padding(
           padding: EdgeInsets.symmetric(horizontal: tokens.paddingH),
-          child: Row(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Flexible(
-                child: Text(
-                  widget.label,
-                  style: TextStyle(
-                    fontSize: tokens.labelSize,
-                    fontWeight: FontWeight.w600,
-                    color: colors.onSurfaceVariant,
-                    letterSpacing: -0.1,
+          child: ExcludeSemantics(
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Flexible(
+                  child: Text(
+                    widget.label,
+                    style: TextStyle(
+                      fontSize: tokens.labelSize,
+                      fontWeight: FontWeight.w600,
+                      color: colors.onSurfaceVariant,
+                      letterSpacing: -0.1,
+                    ),
                   ),
                 ),
-              ),
-              if (widget.isRequired) ...[
-                const SizedBox(width: 2),
-                Text(
-                  '*',
-                  style: TextStyle(
-                    fontSize: tokens.labelSize,
-                    fontWeight: FontWeight.w700,
-                    color: colors.error,
+                if (widget.isRequired) ...[
+                  const SizedBox(width: 2),
+                  Text(
+                    '*',
+                    style: TextStyle(
+                      fontSize: tokens.labelSize,
+                      fontWeight: FontWeight.w700,
+                      color: colors.error,
+                    ),
                   ),
-                ),
+                ],
               ],
-            ],
+            ),
           ),
         ),
 
@@ -275,6 +277,7 @@ class _D3DecimalFieldState extends State<D3DecimalField>
         // The whole box focuses the field, not only the 24 dp line of text in
         // its middle (buttons and the text itself still take their own taps).
         GestureDetector(
+          excludeFromSemantics: true,
           behavior: HitTestBehavior.translucent,
           onTap: () {
             if (widget.isEnabled) _focusNode.requestFocus();
@@ -323,46 +326,56 @@ class _D3DecimalFieldState extends State<D3DecimalField>
                                 : tokens.paddingH,
                             vertical: tokens.paddingV,
                           ),
-                          child: TextField(
-                            controller: _controller,
-                            focusNode: _focusNode,
-                            enabled: widget.isEnabled,
-                            keyboardType: const TextInputType.numberWithOptions(
-                              decimal: true,
-                            ),
-                            inputFormatters: [
-                              FilteringTextInputFormatter.allow(
-                                RegExp(
-                                  r'^\d*\.?\d{0,'
-                                  '${widget.decimalPlaces}'
-                                  r'}',
+                          child: Semantics(
+                            label:
+                                widget.semanticsLabel ??
+                                (widget.isRequired
+                                    ? '${widget.label}, required'
+                                    : widget.label),
+                            child: TextField(
+                              controller: _controller,
+                              focusNode: _focusNode,
+                              enabled: widget.isEnabled,
+                              keyboardType:
+                                  const TextInputType.numberWithOptions(
+                                    decimal: true,
+                                  ),
+                              inputFormatters: [
+                                FilteringTextInputFormatter.allow(
+                                  RegExp(
+                                    r'^\d*\.?\d{0,'
+                                    '${widget.decimalPlaces}'
+                                    r'}',
+                                  ),
                                 ),
-                              ),
-                              if (widget.maxValue != null)
-                                _MaxValueFormatter(widget.maxValue!),
-                            ],
-                            onChanged: (v) {
-                              widget.onChanged?.call(double.tryParse(v) ?? 0.0);
-                            },
-                            style: TextStyle(
-                              fontSize: tokens.textSize,
-                              color: colors.onSurface,
-                              height: 1.4,
-                            ),
-                            cursorColor: colors.primary,
-                            decoration: InputDecoration(
-                              hintText: widget.hintText,
-                              hintStyle: TextStyle(
+                                if (widget.maxValue != null)
+                                  _MaxValueFormatter(widget.maxValue!),
+                              ],
+                              onChanged: (v) {
+                                widget.onChanged?.call(
+                                  double.tryParse(v) ?? 0.0,
+                                );
+                              },
+                              style: TextStyle(
                                 fontSize: tokens.textSize,
-                                color: colors.onSurfaceVariant,
+                                color: colors.onSurface,
+                                height: 1.4,
                               ),
-                              isDense: true,
-                              contentPadding: EdgeInsets.zero,
-                              border: InputBorder.none,
-                              focusedBorder: InputBorder.none,
-                              enabledBorder: InputBorder.none,
-                              errorBorder: InputBorder.none,
-                              disabledBorder: InputBorder.none,
+                              cursorColor: colors.primary,
+                              decoration: InputDecoration(
+                                hintText: widget.hintText,
+                                hintStyle: TextStyle(
+                                  fontSize: tokens.textSize,
+                                  color: colors.onSurfaceVariant,
+                                ),
+                                isDense: true,
+                                contentPadding: EdgeInsets.zero,
+                                border: InputBorder.none,
+                                focusedBorder: InputBorder.none,
+                                enabledBorder: InputBorder.none,
+                                errorBorder: InputBorder.none,
+                                disabledBorder: InputBorder.none,
+                              ),
                             ),
                           ),
                         ),
@@ -403,12 +416,7 @@ class _D3DecimalFieldState extends State<D3DecimalField>
       field = Opacity(opacity: tokens.disabledOpacity, child: field);
     }
 
-    return Semantics(
-      label: widget.semanticsLabel ?? widget.label,
-      textField: true,
-      enabled: widget.isEnabled,
-      child: field,
-    );
+    return field;
   }
 }
 

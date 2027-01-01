@@ -364,16 +364,19 @@ class _CardHeader extends StatelessWidget {
           const SizedBox(height: 4),
         ],
         if (title != null)
-          Text(
-            title!,
-            maxLines: titleMaxLines,
-            overflow: TextOverflow.ellipsis,
-            style: TextStyle(
-              fontSize: 15,
-              fontWeight: FontWeight.w600,
-              color: titleColor,
-              letterSpacing: -0.2,
-              height: 1.3,
+          // The card's own Semantics carries the title.
+          ExcludeSemantics(
+            child: Text(
+              title!,
+              maxLines: titleMaxLines,
+              overflow: TextOverflow.ellipsis,
+              style: TextStyle(
+                fontSize: 15,
+                fontWeight: FontWeight.w600,
+                color: titleColor,
+                letterSpacing: -0.2,
+                height: 1.3,
+              ),
             ),
           ),
         if (subtitle != null) ...[

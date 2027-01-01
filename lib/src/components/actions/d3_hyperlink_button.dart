@@ -62,14 +62,16 @@ class D3HyperlinkButton extends StatelessWidget {
                 onPressed!();
               }
             : null,
-        child: Text(
-          label,
-          style: TextStyle(
-            fontSize: fontSize,
-            fontWeight: FontWeight.w600,
-            color: color,
-            decoration: TextDecoration.underline,
-            decorationColor: color,
+        child: ExcludeSemantics(
+          child: Text(
+            label,
+            style: TextStyle(
+              fontSize: fontSize,
+              fontWeight: FontWeight.w600,
+              color: color,
+              decoration: TextDecoration.underline,
+              decorationColor: color,
+            ),
           ),
         ),
       ),

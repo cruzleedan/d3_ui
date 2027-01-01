@@ -155,10 +155,12 @@ class _D3DateFieldState extends State<D3DateField> with D3FieldStylingMixin {
         // Label
         Padding(
           padding: EdgeInsets.symmetric(horizontal: tokens.paddingH),
-          child: D3FieldLabel(
-            label: widget.label,
-            isRequired: widget.isRequired,
-            fontSize: tokens.labelSize,
+          child: ExcludeSemantics(
+            child: D3FieldLabel(
+              label: widget.label,
+              isRequired: widget.isRequired,
+              fontSize: tokens.labelSize,
+            ),
           ),
         ),
 
@@ -251,7 +253,9 @@ class _D3DateFieldState extends State<D3DateField> with D3FieldStylingMixin {
     }
 
     return Semantics(
-      label: widget.semanticsLabel ?? widget.label,
+      label:
+          widget.semanticsLabel ??
+          (widget.isRequired ? '${widget.label}, required' : widget.label),
       button: true,
       enabled: widget.isEnabled,
       child: field,

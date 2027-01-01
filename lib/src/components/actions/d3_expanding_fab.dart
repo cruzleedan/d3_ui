@@ -358,9 +358,11 @@ class _PositionedFabAction extends StatelessWidget {
                       color: colors.surfaceContainer,
                       borderRadius: D3Radius.circularSm,
                     ),
-                    child: Text(
-                      action.label,
-                      style: TextStyle(fontSize: 12, color: colors.onSurface),
+                    child: ExcludeSemantics(
+                      child: Text(
+                        action.label,
+                        style: TextStyle(fontSize: 12, color: colors.onSurface),
+                      ),
                     ),
                   ),
                   const SizedBox(width: D3Spacing.s8),

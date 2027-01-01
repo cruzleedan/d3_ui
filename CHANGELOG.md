@@ -2,6 +2,17 @@
 
 ## Unreleased
 
+- **Labels are read once by screen readers** in `D3Card`, `D3PosterCard`, `D3Chip`,
+  `D3HyperlinkButton`, `D3Avatar`, `D3DropdownField`, `D3DateField`, `D3TimeField`,
+  `D3DecimalField`, `D3Checkbox`, `D3Radio`, the calendar's days, `D3ExpandingFab`'s
+  actions, `D3PhotoGallery`'s add tile, and Cancel/confirm in `D3Screen`,
+  `D3BottomSheet` and `D3FormSheet`. Also:
+  - A labelled `D3Checkbox` or `D3Radio` is one stop instead of two.
+  - Required dropdown, date, time and decimal fields say "required", as
+    `D3TextField` does, instead of reading the asterisk.
+  - `D3DecimalField`'s label is on the editable itself.
+  - `D3SectionHeader`'s `trailingSemanticsLabel` names the trailing button, which
+    had no label, instead of the whole header.
 - **`D3Button` is read once by screen readers:** the visible label no longer adds
   a second copy of the button's label ("Save, Save" before). Icon-only, loading
   and `semanticsLabel` buttons are read as before, also once.

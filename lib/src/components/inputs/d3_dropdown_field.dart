@@ -298,10 +298,12 @@ class _D3DropdownFieldState<T, V> extends State<D3DropdownField<T, V>>
       children: [
         Padding(
           padding: EdgeInsets.symmetric(horizontal: tokens.paddingH),
-          child: D3FieldLabel(
-            label: widget.label,
-            isRequired: widget.isRequired,
-            fontSize: tokens.labelSize,
+          child: ExcludeSemantics(
+            child: D3FieldLabel(
+              label: widget.label,
+              isRequired: widget.isRequired,
+              fontSize: tokens.labelSize,
+            ),
           ),
         ),
         SizedBox(height: isCompact ? D3Spacing.s2 : D3Spacing.s4),
@@ -329,7 +331,9 @@ class _D3DropdownFieldState<T, V> extends State<D3DropdownField<T, V>>
     }
 
     return Semantics(
-      label: widget.semanticsLabel ?? widget.label,
+      label:
+          widget.semanticsLabel ??
+          (widget.isRequired ? '${widget.label}, required' : widget.label),
       enabled: widget.isEnabled,
       child: field,
     );

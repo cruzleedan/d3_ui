@@ -92,7 +92,7 @@ class D3PosterCard extends StatelessWidget {
             fit: StackFit.expand,
             children: [
               // ── Full-bleed cover image ──────────────────────────────────
-              D3Image(url: imageUrl, semanticsLabel: semanticsLabel ?? title),
+              ExcludeSemantics(child: D3Image(url: imageUrl)),
 
               // ── Gradient vignette ───────────────────────────────────────
               const DecoratedBox(
@@ -138,15 +138,17 @@ class D3PosterCard extends StatelessWidget {
                           crossAxisAlignment: CrossAxisAlignment.start,
                           mainAxisSize: MainAxisSize.min,
                           children: [
-                            Text(
-                              title,
-                              style: textTheme.labelMedium?.copyWith(
-                                color: Colors.white,
-                                fontWeight: FontWeight.w700,
-                                height: 1.25,
+                            ExcludeSemantics(
+                              child: Text(
+                                title,
+                                style: textTheme.labelMedium?.copyWith(
+                                  color: Colors.white,
+                                  fontWeight: FontWeight.w700,
+                                  height: 1.25,
+                                ),
+                                maxLines: 2,
+                                overflow: TextOverflow.ellipsis,
                               ),
-                              maxLines: 2,
-                              overflow: TextOverflow.ellipsis,
                             ),
                             if (subtitle != null) ...[
                               const SizedBox(height: D3Spacing.s2),
