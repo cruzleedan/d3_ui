@@ -953,6 +953,7 @@ class _CloseAction extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Semantics(
+    container: true,
     button: true,
     label: 'Cancel',
     child: GestureDetector(
@@ -963,13 +964,15 @@ class _CloseAction extends StatelessWidget {
         child: Padding(
           padding: padding,
           child: Center(
-            child: Text(
-              'Cancel',
-              maxLines: 1,
-              style: TextStyle(
-                fontSize: D3TypeScale.titleMdSize,
-                fontWeight: FontWeight.w400,
-                color: colors.primary,
+            child: ExcludeSemantics(
+              child: Text(
+                'Cancel',
+                maxLines: 1,
+                style: TextStyle(
+                  fontSize: D3TypeScale.titleMdSize,
+                  fontWeight: FontWeight.w400,
+                  color: colors.primary,
+                ),
               ),
             ),
           ),

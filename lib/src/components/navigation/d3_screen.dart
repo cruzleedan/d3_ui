@@ -644,6 +644,7 @@ class _CancelButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Semantics(
+      container: true,
       button: true,
       label: 'Cancel',
       child: Material(
@@ -655,12 +656,14 @@ class _CancelButton extends StatelessWidget {
           onTap: () => Navigator.of(context).maybePop(),
           child: Padding(
             padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 12),
-            child: Text(
-              'Cancel',
-              style: TextStyle(
-                fontSize: D3TypeScale.titleMdSize,
-                fontWeight: FontWeight.w400,
-                color: colors.primary,
+            child: ExcludeSemantics(
+              child: Text(
+                'Cancel',
+                style: TextStyle(
+                  fontSize: D3TypeScale.titleMdSize,
+                  fontWeight: FontWeight.w400,
+                  color: colors.primary,
+                ),
               ),
             ),
           ),

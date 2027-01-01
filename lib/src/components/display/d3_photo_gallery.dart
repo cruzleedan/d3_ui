@@ -293,11 +293,13 @@ class _D3AddPhotoTile extends StatelessWidget {
                 children: [
                   Icon(Icons.add, color: colors.onSurfaceVariant),
                   const SizedBox(height: D3Spacing.s4),
-                  Text(
-                    'Add photo',
-                    textAlign: TextAlign.center,
-                    style: Theme.of(context).textTheme.labelSmall
-                        ?.copyWith(color: colors.onSurfaceVariant),
+                  ExcludeSemantics(
+                    child: Text(
+                      'Add photo',
+                      textAlign: TextAlign.center,
+                      style: Theme.of(context).textTheme.labelSmall
+                          ?.copyWith(color: colors.onSurfaceVariant),
+                    ),
                   ),
                 ],
               ),

@@ -525,6 +525,7 @@ class _FormSheetHeader extends StatelessWidget {
                 ? Alignment.centerLeft
                 : Alignment.centerRight,
             child: Semantics(
+              container: true,
               button: true,
               label: 'Cancel',
               child: GestureDetector(
@@ -535,7 +536,9 @@ class _FormSheetHeader extends StatelessWidget {
                     horizontal: 16,
                     vertical: actionVerticalPadding,
                   ),
-                  child: Text('Cancel', style: actionStyle),
+                  child: ExcludeSemantics(
+                    child: Text('Cancel', style: actionStyle),
+                  ),
                 ),
               ),
             ),
@@ -578,6 +581,7 @@ class _PrimaryAction extends StatelessWidget {
     final interactive = enabled && !isLoading;
 
     return Semantics(
+      container: true,
       button: true,
       enabled: interactive,
       label: action.label,
@@ -597,14 +601,16 @@ class _PrimaryAction extends StatelessWidget {
                     color: colors.primary,
                   ),
                 )
-              : Text(
-                  action.label,
-                  style: TextStyle(
-                    fontSize: D3TypeScale.titleMdSize,
-                    fontWeight: FontWeight.w600,
-                    color: enabled
-                        ? colors.primary
-                        : colors.onSurfaceVariant.withValues(alpha: 0.4),
+              : ExcludeSemantics(
+                  child: Text(
+                    action.label,
+                    style: TextStyle(
+                      fontSize: D3TypeScale.titleMdSize,
+                      fontWeight: FontWeight.w600,
+                      color: enabled
+                          ? colors.primary
+                          : colors.onSurfaceVariant.withValues(alpha: 0.4),
+                    ),
                   ),
                 ),
         ),

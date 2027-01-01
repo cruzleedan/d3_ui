@@ -111,31 +111,33 @@ class D3SectionHeader extends StatelessWidget {
       );
     }
 
-    return Semantics(
-      label: trailingSemanticsLabel ?? label,
-      child: Padding(
-        padding: padding,
-        child: Row(
-          children: [
-            Expanded(
-              child: Text(
-                '$label ($count)',
-                style: Theme.of(context).textTheme.titleSmall
-                    ?.copyWith(fontWeight: FontWeight.w600),
-              ),
+    return Padding(
+      padding: padding,
+      child: Row(
+        children: [
+          Expanded(
+            child: Text(
+              '$label ($count)',
+              style: Theme.of(context).textTheme.titleSmall
+                  ?.copyWith(fontWeight: FontWeight.w600),
             ),
-            if (trailingIcon != null && onTrailingTap != null)
-              IconButton(
-                icon: Icon(
-                  trailingIcon,
-                  color: trailingIconColor ?? colors.primary,
-                ),
-                onPressed: onTrailingTap,
-              )
-            else if (trailingIcon != null)
-              Icon(trailingIcon, color: trailingIconColor ?? colors.primary),
-          ],
-        ),
+          ),
+          if (trailingIcon != null && onTrailingTap != null)
+            IconButton(
+              icon: Icon(
+                trailingIcon,
+                color: trailingIconColor ?? colors.primary,
+                semanticLabel: trailingSemanticsLabel ?? label,
+              ),
+              onPressed: onTrailingTap,
+            )
+          else if (trailingIcon != null)
+            Icon(
+              trailingIcon,
+              color: trailingIconColor ?? colors.primary,
+              semanticLabel: trailingSemanticsLabel,
+            ),
+        ],
       ),
     );
   }

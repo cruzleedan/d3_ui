@@ -156,27 +156,32 @@ class _D3CheckboxState extends State<D3Checkbox>
 
     if (widget.label == null) return box;
 
-    return GestureDetector(
-      behavior: HitTestBehavior.opaque,
-      onTap: widget._isDisabled ? null : _handleTap,
-      child: Row(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          box,
-          // The box already has a 48dp tap area; close the gap visually.
-          const SizedBox(width: 2),
-          Flexible(
-            child: Text(
-              widget.label!,
-              style: TextStyle(
-                fontSize: D3TypeScale.bodyMdSize,
-                color: widget._isDisabled
-                    ? colors.onSurface.withValues(alpha: 0.35)
-                    : colors.onSurface,
+    // One stop for a screen reader: the control and its text together.
+    return MergeSemantics(
+      child: GestureDetector(
+        behavior: HitTestBehavior.opaque,
+        onTap: widget._isDisabled ? null : _handleTap,
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            box,
+            // The box already has a 48dp tap area; close the gap visually.
+            const SizedBox(width: 2),
+            Flexible(
+              child: ExcludeSemantics(
+                child: Text(
+                  widget.label!,
+                  style: TextStyle(
+                    fontSize: D3TypeScale.bodyMdSize,
+                    color: widget._isDisabled
+                        ? colors.onSurface.withValues(alpha: 0.35)
+                        : colors.onSurface,
+                  ),
+                ),
               ),
             ),
-          ),
-        ],
+          ],
+        ),
       ),
     );
   }

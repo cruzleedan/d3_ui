@@ -233,16 +233,20 @@ class D3Chip extends StatelessWidget {
             const SizedBox(width: D3Spacing.s4),
           ],
           Flexible(
-            child: Text(
-              label,
-              style: TextStyle(
-                fontSize: D3TypeScale.labelMdSize,
-                fontWeight: FontWeight.w500,
-                color: fg,
-                height: 1.0,
+            // An interactive chip's Semantics (below) carries the label.
+            child: ExcludeSemantics(
+              excluding: _interactive,
+              child: Text(
+                label,
+                style: TextStyle(
+                  fontSize: D3TypeScale.labelMdSize,
+                  fontWeight: FontWeight.w500,
+                  color: fg,
+                  height: 1.0,
+                ),
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
               ),
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
             ),
           ),
           if (trailingIcon != null) ...[

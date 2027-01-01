@@ -143,26 +143,31 @@ class _D3RadioState<T> extends State<D3Radio<T>>
 
     if (widget.label == null) return button;
 
-    return GestureDetector(
-      behavior: HitTestBehavior.opaque,
-      onTap: _handleTap,
-      child: Row(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          button,
-          const SizedBox(width: 2),
-          Flexible(
-            child: Text(
-              widget.label!,
-              style: TextStyle(
-                fontSize: D3TypeScale.bodyMdSize,
-                color: widget._isDisabled
-                    ? colors.onSurface.withValues(alpha: 0.35)
-                    : colors.onSurface,
+    // One stop for a screen reader: the control and its text together.
+    return MergeSemantics(
+      child: GestureDetector(
+        behavior: HitTestBehavior.opaque,
+        onTap: _handleTap,
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            button,
+            const SizedBox(width: 2),
+            Flexible(
+              child: ExcludeSemantics(
+                child: Text(
+                  widget.label!,
+                  style: TextStyle(
+                    fontSize: D3TypeScale.bodyMdSize,
+                    color: widget._isDisabled
+                        ? colors.onSurface.withValues(alpha: 0.35)
+                        : colors.onSurface,
+                  ),
+                ),
               ),
             ),
-          ),
-        ],
+          ],
+        ),
       ),
     );
   }

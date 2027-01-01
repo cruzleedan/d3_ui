@@ -291,13 +291,15 @@ class _InitialsFallback extends StatelessWidget {
       child: SizedBox.square(
         dimension: size.dimension,
         child: Center(
-          child: Text(
-            _initials(name),
-            style: TextStyle(
-              fontSize: size.fontSize,
-              fontWeight: FontWeight.w600,
-              color: fg,
-              height: 1,
+          child: ExcludeSemantics(
+            child: Text(
+              _initials(name),
+              style: TextStyle(
+                fontSize: size.fontSize,
+                fontWeight: FontWeight.w600,
+                color: fg,
+                height: 1,
+              ),
             ),
           ),
         ),
