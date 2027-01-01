@@ -159,7 +159,11 @@ class _D3ButtonState extends State<D3Button> {
     // ── Content ─────────────────────────────────────────────────────────────
     Widget content = widget._iconOnly
         ? _buildIconOnly(fgColor, tokens, effectiveState)
-        : _buildLabelRow(fgColor, tokens, fontSize, effectiveState);
+        : ExcludeSemantics(
+            // The outer Semantics carries the label. Without this the visible
+            // text adds it again and screen readers say it twice.
+            child: _buildLabelRow(fgColor, tokens, fontSize, effectiveState),
+          );
 
     // ── Shell: constrained box + padding ────────────────────────────────────
     // ConstrainedBox (minHeight) + symmetric Padding drives the height.
