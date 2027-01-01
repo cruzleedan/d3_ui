@@ -336,12 +336,16 @@ class _CardHeader extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final titleColor = variant == D3CardVariant.tonal
-        ? colors.onPrimaryContainer
-        : colors.onSurface;
-    final subtitleColor = variant == D3CardVariant.tonal
-        ? colors.onPrimaryContainer.withValues(alpha: 0.7)
-        : colors.onSurfaceVariant;
+    // The tonal fill is translucent in most palettes, so contrast is measured
+    // against what it looks like on the page. The subtitle stays quieter than
+    // the title through its size and weight, not by fading.
+    final tonalColor = d3EnsureContrast(
+      colors.onPrimaryContainer,
+      Color.alphaBlend(colors.primaryContainer, colors.surface),
+    );
+    final isTonal = variant == D3CardVariant.tonal;
+    final titleColor = isTonal ? tonalColor : colors.onSurface;
+    final subtitleColor = isTonal ? tonalColor : colors.onSurfaceVariant;
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
